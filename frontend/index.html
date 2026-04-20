@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>MCP Chat App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="logo">
+      <div class="logo-icon">⚡</div>
+      <div>
+        MCP Chat App
+        <span class="logo-sub">Model Context Protocol</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="status-dot" id="status-dot"></div>
+      <span class="status-label" id="status-lbl">Connecting…</span>
+      <button class="btn" id="clear-btn">🗑 Clear</button>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- Left Panel: Tools + Resources -->
+    <aside class="left-panel">
+      <div class="panel-section">MCP Tools</div>
+      <div class="tool-list" id="tool-list">
+        <div style="color:var(--text-dim);font-size:12px;padding:8px">Loading…</div>
+      </div>
+      <div class="panel-footer">
+        <span>Total MCP calls</span>
+        <span class="calls-badge" id="total-calls">0</span>
+      </div>
+      <div class="res-panel">
+        <div class="res-title">MCP Resources</div>
+        <div id="res-list">
+          <div style="color:var(--text-dim);font-size:11px">Loading…</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Chat Area -->
+    <section class="chat-area">
+      <div class="messages" id="messages">
+
+        <!-- Welcome -->
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">⚡</div>
+          <h2>MCP Chat</h2>
+          <p>Your AI assistant is connected to a live <strong>MCP Server</strong> — every tool call routes through the protocol.</p>
+          <div class="arch-diagram">
+            <span class="hi">Browser</span> → FastAPI (<span class="hi">MCP Client</span>) → <span class="hi">MCP Server</span> → Tools<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↕<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OpenAI API
+          </div>
+          <div class="suggestions">
+            <button class="suggestion" onclick="askSuggestion('What is the weather in Tokyo and Paris?')">🌤 Weather: Tokyo &amp; Paris</button>
+            <button class="suggestion" onclick="askSuggestion('What is 15% of $248.50?')">🧮 15% of $248</button>
+            <button class="suggestion" onclick="askSuggestion('What time is it in New York (UTC-5) and Tokyo (UTC+9)?')">🕐 Time in 2 cities</button>
+            <button class="suggestion" onclick="askSuggestion('Convert 100 km to miles and 25°C to Fahrenheit')">📏 Convert units</button>
+            <button class="suggestion" onclick="askSuggestion('Save a note: MCP is a universal protocol for AI tools')">📝 Save a note</button>
+            <button class="suggestion" onclick="askSuggestion('Read the notes://all resource to show my saved notes')">📖 Read my notes</button>
+            <button class="suggestion" onclick="askSuggestion('Compare weather in London, Paris, Tokyo, and New York. Which city is warmest?')">🌍 Compare 4 cities</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="input-bar">
+        <div class="input-wrap">
+          <textarea id="q-input" placeholder="Ask anything — tools are called via MCP protocol (Enter to send)" rows="1"></textarea>
+          <button id="send-btn" title="Send">➤</button>
+        </div>
+        <p class="input-hint">Every tool call routes through the MCP server at localhost:8001 — watch the panel light up</p>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
